@@ -1,26 +1,44 @@
 <x-layouts.app title="Students">
-    <h1>Students</h1>
-    <a href="{{ route('students.create') }}" class="btn">Create Student</a>
+    <section class="space-y-6">
+        <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+                <h1 class="text-2xl font-bold tracking-tight text-gray-900">Students</h1>
+                <p class="mt-1 text-sm text-gray-600">Browse and manage student records.</p>
+            </div>
+            <a href="{{ route('students.create') }}" class="inline-flex w-full items-center justify-center rounded-md bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 sm:w-auto">Add Student</a>
+        </header>
 
-    <div class="form-group">
-        <label for="student-search">Search Students</label>
-        <input type="search" id="student-search" placeholder="Search students...">
-    </div>
+        <div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+            <div class="border-b border-gray-200 p-4">
+                <label for="student-search" class="mb-1 block text-sm font-medium text-gray-700">Search Students</label>
+                <input type="search" id="student-search" placeholder="Search students..."
+                       class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:max-w-md">
+            </div>
 
-    <table>
-        <thead>
-            <tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Actions</th></tr>
-        </thead>
-        <tbody id="student-table-body">
-            <tr><td colspan="5">Loading students...</td></tr>
-        </tbody>
-    </table>
+            <div class="overflow-x-auto">
+                <table class="w-full min-w-[600px] text-left text-sm text-gray-700">
+                    <thead class="bg-gray-50 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                        <tr>
+                            <th class="px-4 py-3">ID</th>
+                            <th class="px-4 py-3">Name</th>
+                            <th class="px-4 py-3">Email</th>
+                            <th class="px-4 py-3">Phone</th>
+                            <th class="px-4 py-3">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-table-body" class="divide-y divide-gray-100">
+                        <tr><td colspan="5" class="px-4 py-8 text-center text-sm text-gray-500">Loading students...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
 
-    <div id="student-pagination">
-        <button type="button" id="student-previous" disabled>Previous</button>
-        <span id="student-page">Page 1</span>
-        <button type="button" id="student-next" disabled>Next</button>
-    </div>
+        <div id="student-pagination" class="flex items-center justify-center gap-4">
+            <button type="button" id="student-previous" disabled class="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50">Previous</button>
+            <span id="student-page" class="text-sm text-gray-600">Page 1</span>
+            <button type="button" id="student-next" disabled class="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50">Next</button>
+        </div>
+    </section>
 
     <script>
         let currentStudentPage = 1;
@@ -57,24 +75,26 @@
                 }
 
                 document.querySelector('#student-table-body').innerHTML =
-                    '<tr><td colspan="5">Unable to load students. Please try again.</td></tr>';
+                    '<tr><td colspan="5" class="px-4 py-8 text-center text-sm text-red-600">Unable to load students. Please try again.</td></tr>';
             }
         }
 
         function renderStudents(data) {
             if (data.students.length === 0) {
-                return '<tr><td colspan="5">No students found.</td></tr>';
+                return '<tr><td colspan="5" class="px-4 py-8 text-center text-sm text-gray-500">No students found.</td></tr>';
             }
 
             return data.students.map(student => `
-                <tr>
-                    <td>${escapeHtml(student.id)}</td>
-                    <td>${escapeHtml(student.name)}</td>
-                    <td>${escapeHtml(student.email)}</td>
-                    <td>${escapeHtml(student.phone)}</td>
-                    <td>
-                        <a href="/students/${student.id}">View</a>
-                        <a href="/students/${student.id}/edit">Edit</a>
+                <tr class="transition hover:bg-gray-50">
+                    <td class="whitespace-nowrap px-4 py-3">${escapeHtml(student.id)}</td>
+                    <td class="whitespace-nowrap px-4 py-3 font-medium text-gray-900">${escapeHtml(student.name)}</td>
+                    <td class="whitespace-nowrap px-4 py-3">${escapeHtml(student.email)}</td>
+                    <td class="whitespace-nowrap px-4 py-3">${escapeHtml(student.phone)}</td>
+                    <td class="px-4 py-3">
+                        <div class="flex items-center gap-3 whitespace-nowrap">
+                        <a href="/students/${student.id}" class="font-medium text-blue-700 hover:text-blue-800 hover:underline">View</a>
+                        <a href="/students/${student.id}/edit" class="font-medium text-blue-700 hover:text-blue-800 hover:underline">Edit</a>
+                        </div>
                     </td>
                 </tr>
             `).join('');
